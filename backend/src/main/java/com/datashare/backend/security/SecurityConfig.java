@@ -68,6 +68,14 @@ public class SecurityConfig {
                                 )
                 )
 
+                .exceptionHandling(
+                        exceptions ->
+                                exceptions.authenticationEntryPoint(
+                                        (request, response, authException) ->
+                                                response.sendError(401)
+                                )
+                )
+
                 .authorizeHttpRequests(
                         auth ->
                                 auth.requestMatchers(

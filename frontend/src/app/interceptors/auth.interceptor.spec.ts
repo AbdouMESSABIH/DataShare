@@ -178,4 +178,33 @@ describe('AuthInterceptor', () => {
     });
   });
 
+  it('should keep the session after HTTP 403', () => {
+
+  localStorage.setItem('token', 'valid-token');
+
+  const http = TestBed.inject(HttpClient);
+
+  http.get(`${environment.apiUrl}/files`)
+    .subscribe({
+      error: () => undefined
+    });
+
+  const request = httpMock.expectOne(
+    `${environment.apiUrl}/files`
+  );
+
+  request.flush(
+    { error: 'Forbidden' },
+    {
+      status: 403,
+      statusText: 'Forbidden'
+    }
+  );
+
+  expect(localStorage.getItem('token'))
+    .toBe('valid-token');
+
+  expect(router.navigate).not.toHaveBeenCalled();
+  });
+
 });

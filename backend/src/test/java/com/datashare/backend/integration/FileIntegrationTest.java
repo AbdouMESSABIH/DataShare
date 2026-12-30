@@ -57,6 +57,9 @@ class FileIntegrationTest {
     @Autowired
     private JwtService jwtService;
 
+    @org.springframework.beans.factory.annotation.Value("${jwt.secret}")
+    private String jwtSecret;
+
 
     private final List<Path> physicalFilesToClean =
             new ArrayList<>();
@@ -75,16 +78,49 @@ class FileIntegrationTest {
 
 
     @Test
-    void historyShouldBeForbiddenWithoutJwt() throws Exception {
+    void historyShouldBeUnauthorizedWithoutJwt() throws Exception {
 
         mockMvc.perform(
                 get("/api/files")
         )
         .andExpect(
-                status().isForbidden()
+                status().isUnauthorized()
         );
     }
 
+    @Test
+        void historyShouldBeUnauthorizedWithInvalidJwt() throws Exception {
+
+        mockMvc.perform(
+                get("/api/files")
+                         .header("Authorization", "Bearer jeton-invalide")
+        )
+        .andExpect(
+                status().isUnauthorized()
+        );
+    }
+
+    @Test
+    void historyShouldBeUnauthorizedWithExpiredJwt() throws Exception {
+
+        var key = io.jsonwebtoken.security.Keys.hmacShaKeyFor(
+                jwtSecret.getBytes(java.nio.charset.StandardCharsets.UTF_8)
+        );
+
+        String expiredToken = io.jsonwebtoken.Jwts.builder()
+                .subject("test@example.com")
+                .expiration(new java.util.Date(System.currentTimeMillis() - 60_000))
+                .signWith(key)
+                .compact();
+
+        mockMvc.perform(
+                get("/api/files")
+                        .header("Authorization", "Bearer " + expiredToken)
+        )
+        .andExpect(
+                status().isUnauthorized()
+        );
+        }
 
     @Test
     void authenticatedUserShouldUploadFile() throws Exception {
@@ -134,7 +170,6 @@ class FileIntegrationTest {
                 )
         );
     }
-
 
     @Test
     void validTokenShouldDownloadFile() throws Exception {

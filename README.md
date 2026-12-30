@@ -458,9 +458,9 @@ Voir [SECURITY.md](SECURITY.md) et [reports/README.md](reports/README.md).
 
 ## 15. Tests backend
 
-Dernière validation du 3 octobre 2026 :
+Dernière validation du 29 Décembre 2026 :
 
-- 58 tests réussis ;
+- 61 tests réussis ;
 - aucune erreur ni aucun échec ;
 - Maven `BUILD SUCCESS`.
 
@@ -478,7 +478,7 @@ Détails et critères d'acceptation : [TESTING.md](TESTING.md).
 
 ## 16. Tests frontend
 
-Dernière validation : **44 tests Angular réussis**.
+Dernière validation du 29 décembre 2026 : **54 tests Angular réussis**.
 
 Commande depuis `frontend/` :
 

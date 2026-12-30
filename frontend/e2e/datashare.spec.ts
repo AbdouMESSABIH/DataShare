@@ -266,8 +266,11 @@ test(
 
 
         await expect(
-            page.getByText(
-                fileName
+            page.locator(
+                '.file-name-desktop',
+                {
+                    hasText: fileName
+                }
             )
         ).toBeVisible();
 
@@ -1001,9 +1004,13 @@ test(
         await page.goto('/history');
 
         await expect(
-            page.getByText(fileName)
+            page.locator(
+                '.file-name-desktop',
+                {
+                    hasText: fileName
+                }
+            )
         ).toBeVisible();
-
         await expect(
             page.getByRole(
                 'button',

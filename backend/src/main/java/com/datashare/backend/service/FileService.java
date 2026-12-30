@@ -331,12 +331,7 @@ public class FileService {
                         "size",
                         savedFile.getSize()
                 )
-                .addKeyValue(
-                        "owner",
-                        savedFile
-                                .getOwner()
-                                .getEmail()
-                )
+               
                 .log(
                         "File uploaded successfully"
                 );
@@ -1042,12 +1037,7 @@ public class FileService {
                         "fileId",
                         storedFile.getId()
                 )
-                .addKeyValue(
-                        "owner",
-                        storedFile
-                                .getOwner()
-                                .getEmail()
-                )
+                
                 .log(
                         "File deleted successfully"
                 );

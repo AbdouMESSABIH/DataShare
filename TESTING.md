@@ -62,10 +62,10 @@ source ~/.config/datashare/env
 ./mvnw clean test
 ```
 
-## Dernier résultat validé
+## Dernier résultat validé — 29 décembre 2026
 
 ```text
-Tests run: 58
+Tests run: 61
 Failures: 0
 Errors: 0
 Skipped: 0
@@ -73,7 +73,13 @@ Skipped: 0
 BUILD SUCCESS
 ```
 
-Les **58 tests backend** sont donc réussis.
+La validation a été effectuée dans une copie temporaire du backend,
+avec la base PostgreSQL `datashare_test`.
+
+Le seuil de couverture configuré a été respecté et SpotBugs
+n'a signalé aucune anomalie.
+
+La campagne précédente comptait 58 tests backend réussis.
 
 ---
 
@@ -236,19 +242,15 @@ Depuis le dossier `frontend` :
 npx ng test --watch=false
 ```
 
-## Dernier résultat validé
+## Dernier résultat validé — 29 décembre 2026
 
 ```text
-Executed 53 of 53 SUCCESS
-TOTAL: 53 SUCCESS
+TOTAL: 54 SUCCESS
 ```
 
-La dernière campagne Angular comporte donc :
+La campagne Angular a exécuté **54 tests sans échec**.
 
-```text
-53 tests réussis
-0 échec
-```
+La campagne précédente comptait 53 tests réussis.
 
 ---
 
@@ -259,7 +261,7 @@ Les tests Angular couvrent notamment :
 ```text
 AppComponent
 AuthInterceptor
-HomeComponent
+HomeComponenttest
 LoginComponent
 RegisterComponent
 UploadComponent
@@ -624,10 +626,14 @@ FIGMA_CONFORMITE.md
 
 # 23. Synthèse de la dernière campagne
 
+Les résultats Playwright et les pourcentages de couverture ci-dessous
+proviennent d'une campagne précédente et n'ont pas été vérifiés
+le 29 décembre 2026.
+
 | Type de contrôle | Résultat |
 |---|---:|
-| Backend JUnit | 58 / 58 réussis |
-| Frontend Angular | 53 / 53 réussis |
+| Backend JUnit | 61 / 61 réussis le 29 décembre 2026 |
+| Frontend Angular | 54 / 54 réussis le 29 décembre 2026 |
 | Playwright | 7 / 7 réussis |
 | JaCoCo lignes backend | 91,89 % |
 | Couverture lignes frontend | 77,85 % |
@@ -641,8 +647,8 @@ Les différentes suites ne doivent pas être additionnées sans préciser leur n
 Ainsi :
 
 ```text
-58 tests backend
-53 tests frontend unitaires
+61 tests backend
+54 tests frontend unitaires
 7 scénarios End-to-End
 ```
 
