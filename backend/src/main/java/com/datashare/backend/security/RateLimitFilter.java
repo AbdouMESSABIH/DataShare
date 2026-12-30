@@ -17,8 +17,21 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private static final int LOGIN_LIMIT = 10;
     private static final int UPLOAD_LIMIT = 20;
 
-    private static final int DOWNLOAD_IP_LIMIT = 60;
-    private static final int DOWNLOAD_TOKEN_LIMIT = 30;
+    private final int DOWNLOAD_IP_LIMIT;
+
+    public RateLimitFilter() {
+    this(60, 30);
+    }
+
+    public RateLimitFilter(int downloadIpLimit) {
+        this(downloadIpLimit, 30);
+    }
+
+    public RateLimitFilter(int downloadIpLimit, int downloadTokenLimit) {
+        this.DOWNLOAD_IP_LIMIT = downloadIpLimit;
+        this.DOWNLOAD_TOKEN_LIMIT = downloadTokenLimit;
+    }
+    private final int DOWNLOAD_TOKEN_LIMIT;
 
     private static final String DOWNLOAD_PREFIX = "/api/download/";
     private static final String DOWNLOAD_SUFFIX = "/file";

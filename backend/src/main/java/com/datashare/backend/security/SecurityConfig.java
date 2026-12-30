@@ -17,6 +17,8 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import org.springframework.beans.factory.annotation.Value;
+
 import java.util.List;
 
 
@@ -26,18 +28,16 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter
             jwtAuthenticationFilter;
 
-    private final RateLimitFilter rateLimitFilter =
-            new RateLimitFilter();
+    private final RateLimitFilter rateLimitFilter;
 
-
-    public SecurityConfig(
-            JwtAuthenticationFilter jwtAuthenticationFilter
-    ) {
-
-        this.jwtAuthenticationFilter =
-                jwtAuthenticationFilter;
-    }
-
+        public SecurityConfig(
+                JwtAuthenticationFilter jwtAuthenticationFilter,
+                @Value("${app.rate-limit.download-ip:60}") int downloadIpLimit,
+                @Value("${app.rate-limit.download-token:30}") int downloadTokenLimit
+        ) {
+        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+        this.rateLimitFilter = new RateLimitFilter(downloadIpLimit, downloadTokenLimit);
+        }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
